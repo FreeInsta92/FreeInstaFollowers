@@ -74,11 +74,11 @@
          ===================================================================== -->
     <script>
         const SITE_CONFIG = {
-            // GitHub par upload ki gayi video ka raw/direct link yahan daalein:
+            // GitHub ya Kapwing ka video link yahan set hai:
             VIDEO_URL: "https://www.kapwing.com/videos/6b0bf97551c088e1b6df4443",
 
-            // GitHub par upload ki gayi image ka raw/direct link yahan daalein:
-            IMAGE_URL: "https://placehold.co/300x300/1b0918/fb7185?text=FF+PROXY",
+            // Aapka image link:
+            IMAGE_URL: "https://kommodo.ai/i/z8A9ZhAdPwNBfe3Gl34e",
 
             // Aapka tracking link:
             TRACKING_LINK: "https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128"
@@ -175,99 +175,111 @@
                         class="w-full h-full object-contain bg-black"
                     ></video>
 
-                    <div id="video-placeholder" class="text-center px-6 py-8 space-y-2">
+                    <iframe
+                        id="guide-embed"
+                        class="hidden w-full h-full border-0 bg-black"
+                        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                        allowfullscreen
+                        title="Guide Video"
+                    ></iframe>
+
+                    <div id="video-placeholder" class="hidden text-center px-6 py-8 space-y-3">
                         <p class="font-mono text-xs uppercase tracking-widest text-purple-300">
-                            Video Slot Ready
+                            Video Preview
                         </p>
                         <p class="text-xs text-slate-400">
-                            GitHub video link ko <code class="text-emerald-400">SITE_CONFIG.VIDEO_URL</code> mein paste karein.
+                            Agar Kapwing video yahan embed mein block ho raha ho toh neeche button se open karein.
                         </p>
+                        <a
+                            id="fallback-video-link"
+                            href="https://www.kapwing.com/videos/6b0bf97551c088e1b6df4443"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-colors"
+                        >
+                            <span>Open Guide Video</span>
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: WATCH & INSTALL + STEP 02 CARD -->
-            <div class="lg:col-span-5 flex flex-col">
-                <div class="text-center flex flex-col items-center">
-                    <h1 class="text-[22px] sm:text-2xl font-extrabold tracking-wide uppercase text-[#ff9f1c]">
+            <!-- STEP 02 — INSTALL (CTA & CARD SECTION) -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="text-center lg:text-left space-y-1.5">
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-wide text-white uppercase">
                         WATCH &amp; INSTALL
                     </h1>
-                    <p class="text-xs sm:text-[13px] text-slate-400 mt-1">
-                        Complete the video to unlock PROXY SERVER
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        Complete the video to unlock <span class="text-white font-semibold">PROXY SERVER</span>
                     </p>
-                    <p class="text-xs font-medium text-slate-400 mt-2">
-                        <span class="text-[#d946ef] font-bold">4,945</span> installs in last hour
-                    </p>
-
-                    <a
-                        id="install-btn"
-                        href="https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="mt-4 w-full py-3.5 px-6 rounded-full btn-install-glow text-[#04140a] font-extrabold text-[15px] tracking-wide flex items-center justify-center gap-2"
-                    >
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-                        </svg>
-                        <span>Install</span>
-                    </a>
                 </div>
 
-                <div class="flex items-center gap-2 mt-6 mb-3">
+                <a
+                    id="install-btn"
+                    href="https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-install-glow w-full py-3.5 px-6 rounded-xl text-[#041409] font-extrabold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5"
+                >
+                    <span>&#9654;&#65038;</span>
+                    <span>Install</span>
+                </a>
+
+                <div class="flex items-center gap-2 pt-1">
                     <span class="w-3.5 h-[1.5px] bg-purple-500/70"></span>
                     <span class="font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
                         STEP 02 — INSTALL
                     </span>
                 </div>
 
-                <div class="install-card-surface rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center">
-                    <div class="w-[78px] h-[78px] rounded-2xl bg-[#0b0914] border border-purple-500/50 overflow-hidden mb-4">
-                        <img
-                            id="proxy-image"
-                            src="https://placehold.co/300x300/1b0918/fb7185?text=FF+PROXY"
-                            alt="Proxy Server Icon"
-                            onerror="this.onerror=null;this.src='https://placehold.co/300x300/1b0918/fb7185?text=FF+PROXY';"
-                            class="w-full h-full object-cover"
-                        />
-                    </div>
+                <a
+                    id="card-link"
+                    href="https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="install-card-surface rounded-2xl p-6 flex flex-col items-center text-center gap-3.5 hover:border-purple-500/40 transition-colors"
+                >
+                    <img
+                        id="proxy-image"
+                        src="https://kommodo.ai/i/z8A9ZhAdPwNBfe3Gl34e"
+                        alt="Proxy Server Icon"
+                        onerror="this.onerror=null;this.src='https://placehold.co/300x300/1b0918/fb7185?text=FF+PROXY';"
+                        class="w-20 h-20 rounded-2xl object-cover border border-purple-500/30 shadow-lg"
+                    />
 
-                    <div class="flex items-center justify-center gap-2 mb-2.5">
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#24160d] border border-[#f97316]/45 text-[9.5px] font-bold tracking-wider text-[#fb923c] uppercase">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-400/25">
                             TRENDING
                         </span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#1a132e] border border-[#8b5cf6]/45 text-[9.5px] font-bold tracking-wider text-[#a78bfa] uppercase">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-purple-500/20 text-purple-300 border border-purple-400/30">
                             VERIFIED
                         </span>
                     </div>
 
-                    <h2 class="text-lg sm:text-xl font-extrabold tracking-wide text-white uppercase">
-                        PROXY SERVER
-                    </h2>
-                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1">
-                        PROXY SERVER &middot; Fast Access &middot; Easy Install &middot; No Ban
-                    </p>
-
-                    <div class="w-full grid grid-cols-3 gap-2.5 mt-5">
-                        <div class="bg-[#151221] border border-white/[0.06] rounded-xl py-2.5 px-2 flex flex-col items-center justify-center">
-                            <span class="text-xs sm:text-[13px] font-extrabold text-white">FREE</span>
-                            <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">PRICE</span>
-                        </div>
-                        <div class="bg-[#151221] border border-white/[0.06] rounded-xl py-2.5 px-2 flex flex-col items-center justify-center">
-                            <span class="text-xs sm:text-[13px] font-extrabold text-[#c084fc]">24/7</span>
-                            <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">ACCESS</span>
-                        </div>
-                        <a
-                            id="card-link"
-                            href="https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="bg-[#151221] hover:bg-[#1b172b] border border-white/[0.06] rounded-xl py-2.5 px-2 flex flex-col items-center justify-center transition-colors"
-                        >
-                            <span class="text-xs font-bold text-purple-300">↗</span>
-                            <span class="text-[9.5px] font-semibold text-slate-400 mt-0.5">FFProxy</span>
-                        </a>
+                    <div class="space-y-1">
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase">
+                            PROXY SERVER
+                        </h2>
+                        <p class="text-xs text-slate-400">
+                            Fast Access · Easy Install · No Ban
+                        </p>
                     </div>
-                </div>
+
+                    <div class="w-full grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.06] text-[11px]">
+                        <div class="py-1.5 px-2 rounded-lg bg-white/[0.02]">
+                            <div class="font-bold text-white">FREE</div>
+                            <div class="text-[10px] text-slate-500">PRICE</div>
+                        </div>
+                        <div class="py-1.5 px-2 rounded-lg bg-white/[0.02]">
+                            <div class="font-bold text-white">24/7</div>
+                            <div class="text-[10px] text-slate-500">ACCESS</div>
+                        </div>
+                        <div class="py-1.5 px-2 rounded-lg bg-white/[0.02]">
+                            <div class="font-bold text-purple-300">FFProxy</div>
+                            <div class="text-[10px] text-slate-500">SERVER</div>
+                        </div>
+                    </div>
+                </a>
             </div>
         </div>
     </main>
@@ -284,25 +296,61 @@
     <script>
         (function () {
             const videoEl = document.getElementById('guide-video');
+            const embedEl = document.getElementById('guide-embed');
             const placeholderEl = document.getElementById('video-placeholder');
+            const fallbackVideoLink = document.getElementById('fallback-video-link');
             const imageEl = document.getElementById('proxy-image');
             const installBtn = document.getElementById('install-btn');
             const cardLink = document.getElementById('card-link');
 
             if (SITE_CONFIG.TRACKING_LINK) {
-                installBtn.href = SITE_CONFIG.TRACKING_LINK;
-                cardLink.href = SITE_CONFIG.TRACKING_LINK;
+                if (installBtn) installBtn.href = SITE_CONFIG.TRACKING_LINK;
+                if (cardLink) cardLink.href = SITE_CONFIG.TRACKING_LINK;
             }
 
-            if (SITE_CONFIG.IMAGE_URL) {
+            if (SITE_CONFIG.IMAGE_URL && imageEl) {
                 imageEl.src = SITE_CONFIG.IMAGE_URL;
             }
 
-            if (SITE_CONFIG.VIDEO_URL && SITE_CONFIG.VIDEO_URL.trim() !== '') {
-                videoEl.src = SITE_CONFIG.VIDEO_URL.trim();
-                placeholderEl.classList.add('hidden');
-            } else {
-                videoEl.classList.add('hidden');
+            const rawVideoUrl = (SITE_CONFIG.VIDEO_URL || '').trim();
+
+            if (!rawVideoUrl) {
+                if (videoEl) videoEl.classList.add('hidden');
+                if (embedEl) embedEl.classList.add('hidden');
+                if (placeholderEl) placeholderEl.classList.remove('hidden');
+                return;
+            }
+
+            if (fallbackVideoLink) fallbackVideoLink.href = rawVideoUrl;
+
+            const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(rawVideoUrl);
+
+            if (isDirectVideo && videoEl) {
+                if (embedEl) embedEl.classList.add('hidden');
+                if (placeholderEl) placeholderEl.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                videoEl.src = rawVideoUrl;
+                videoEl.addEventListener('error', function () {
+                    videoEl.classList.add('hidden');
+                    if (placeholderEl) placeholderEl.classList.remove('hidden');
+                });
+            } else if (embedEl) {
+                if (videoEl) videoEl.classList.add('hidden');
+                if (placeholderEl) placeholderEl.classList.add('hidden');
+                embedEl.classList.remove('hidden');
+
+                // Kapwing video page URL ko embed URL mein convert karne ka try
+                let embedUrl = rawVideoUrl;
+                const kapwingMatch = rawVideoUrl.match(/kapwing\.com\/videos\/([a-zA-Z0-9]+)/i);
+                if (kapwingMatch && kapwingMatch[1]) {
+                    embedUrl = `https://www.kapwing.com/e/${kapwingMatch[1]}`;
+                }
+
+                embedEl.src = embedUrl;
+                embedEl.addEventListener('error', function () {
+                    embedEl.classList.add('hidden');
+                    if (placeholderEl) placeholderEl.classList.remove('hidden');
+                });
             }
         })();
     </script>
