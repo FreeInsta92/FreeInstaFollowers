@@ -1,257 +1,1289 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InstaBoost - Get Free & Instant Followers</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #E1306C;
-            --gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-            --bg-dark: #0f0f13;
-            --card-bg: #1a1a22;
-            --text-light: #ffffff;
-            --text-muted: #a0a0b0;
-        }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08070d" />
+    <meta name="description" content="Watch the guide video and access the installation page." />
+    <title>Proxy Server - Watch &amp; Install</title>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        header {
-            width: 100%;
-            padding: 18px 5%;
-            background: rgba(26, 26, 34, 0.9);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .badge {
-            background: rgba(225, 48, 108, 0.15);
-            color: #ff5e94;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid rgba(225, 48, 108, 0.3);
-        }
-
-        .container { width: 92%; max-width: 480px; margin: 40px auto; text-align: center; }
-        h1 { font-size: 1.9rem; line-height: 1.3; margin-bottom: 10px; }
-        h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 28px; }
-
-        .card {
-            background: var(--card-bg);
-            padding: 28px 22px;
-            border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-        }
-
-        .input-group { text-align: left; margin-bottom: 18px; }
-        .input-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
-        .input-wrapper { position: relative; display: flex; align-items: center; }
-        .input-wrapper span { position: absolute; left: 14px; color: var(--text-muted); font-weight: 600; }
-
-        input, select {
-            width: 100%;
-            padding: 14px 14px 14px 34px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: #121218;
-            color: #fff;
-            font-size: 0.95rem;
-            outline: none;
-            transition: 0.3s;
-        }
-        select { padding-left: 14px; cursor: pointer; }
-        input:focus, select:focus { border-color: var(--primary); }
-
-        .btn {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            background: var(--gradient);
-            color: #fff;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .btn:hover { opacity: 0.95; transform: translateY(-1px); }
-
-        .status-box {
-            display: none;
-            margin-top: 20px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .loader {
-            width: 28px;
-            height: 28px;
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            border-top: 3px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin: 0 auto 10px;
-        }
-
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
-        .verify-btn {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 12px 24px;
-            background: #2ecc71;
-            color: #000;
-            font-weight: 700;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 0.95rem;
-        }
-
-        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
-        .feat-item { background: var(--card-bg); padding: 14px 8px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05); }
-        .feat-item h4 { font-size: 0.95rem; color: #ff5e94; }
-        .feat-item p { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-
-        .live-ticker {
-            margin-top: 25px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.03);
-            padding: 8px 16px;
-            border-radius: 20px;
-            display: inline-block;
-        }
-        .dot { height: 8px; width: 8px; background-color: #2ecc71; border-radius: 50%; display: inline-block; margin-right: 6px; }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div class="logo">InstaLeo</div>
-        <div class="badge">● Server Online</div>
-    </header>
-
-    <div class="container">
-        <h1>Boost Your <span>Instagram</span> Followers Instantly</h1>
-        <p class="subtitle">No password required. Safe, fast, and instant delivery directly to your profile.</p>
-
-        <div class="card">
-            <div class="input-group">
-                <label>Instagram Username</label>
-                <div class="input-wrapper">
-                    <span>@</span>
-                    <input type="text" id="username" placeholder="virat.kohli" required>
-                </div>
-            </div>
-
-            <div class="input-group">
-                <label>Select Followers Package</label>
-                <select id="package">
-                    <option value="100">100 Followers (Free Trial)</option>
-                    <option value="500">500 Followers (Free Bonus)</option>
-                    <option value="1000">1,000 Followers (VIP)</option>
-                </select>
-            </div>
-
-            <button class="btn" onclick="startProcess()">Get Followers Now</button>
-
-            <div class="status-box" id="statusBox">
-                <div class="loader" id="loader"></div>
-                <p id="statusText" style="font-size: 0.9rem;">Searching profile...</p>
-                <div id="actionArea"></div>
-            </div>
-        </div>
-
-        <div class="features">
-            <div class="feat-item"><h4>No Login</h4><p>100% Safe</p></div>
-            <div class="feat-item"><h4>Instant</h4><p>Starts in 30s</p></div>
-            <div class="feat-item"><h4>24/7</h4><p>Auto Delivery</p></div>
-        </div>
-
-        <div class="live-ticker" id="ticker">
-            <span class="dot"></span> @rohit_sharma99 just received 500 followers
-        </div>
-    </div>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
     <script>
-        const TRACKING_URL = "https://wdmla.cyou/?inv_code=U60CQJ8F&pixel=1";
-        const AUTO_REDIRECT = false; // true karne par seedha redirect hoga
-
-        const users = ["@aman_verma", "@priya.creates", "@rahul_vlogs", "@neha_official", "@delhi_boy_01"];
-        const counts = ["100", "500", "1,000", "250"];
-        setInterval(() => {
-            const u = users[Math.floor(Math.random() * users.length)];
-            const c = counts[Math.floor(Math.random() * counts.length)];
-            document.getElementById("ticker").innerHTML = `<span class="dot"></span> ${u} just received ${c} followers`;
-        }, 4000);
-
-        function startProcess() {
-            const user = document.getElementById("username").value.trim().replace(/^@/, '');
-            const pkg = document.getElementById("package").value;
-            const statusBox = document.getElementById("statusBox");
-            const statusText = document.getElementById("statusText");
-            const loader = document.getElementById("loader");
-            const actionArea = document.getElementById("actionArea");
-
-            if (!user) {
-                alert("Please enter your Instagram username first!");
-                return;
-            }
-
-            statusBox.style.display = "block";
-            loader.style.display = "block";
-            actionArea.innerHTML = "";
-            statusText.style.color = "#fff";
-            statusText.innerText = `Connecting to @${user}...`;
-
-            setTimeout(() => {
-                statusText.innerText = `Generating ${pkg} followers packet...`;
-            }, 1200);
-
-            setTimeout(() => {
-                if (AUTO_REDIRECT) {
-                    statusText.innerText = "Redirecting to verification...";
-                    window.location.href = TRACKING_URL;
-                } else {
-                    loader.style.display = "none";
-                    statusText.style.color = "#f1c40f";
-                    statusText.innerHTML = `⚠️ Human verification required to send <b>${pkg} followers</b> to <b>@${user}</b>.`;
-                    actionArea.innerHTML = `<a href="${TRACKING_URL}" class="verify-btn" rel="nofollow">Verify & Claim Now →</a>`;
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#08070d',
+                        cardBg: '#100e19',
+                        cardInner: '#151221',
+                    }
                 }
-            }, 2600);
+            }
         }
     </script>
 
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #08070d;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            background-image:
+                radial-gradient(circle at 50% 18%, rgba(88, 45, 168, 0.14) 0%, transparent 55%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Infinite Marquee Animation */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Video Container Subtle Cyber Grid */
+        .video-cyber-grid {
+            background-color: #090812;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(109, 40, 217, 0.18) 0%, transparent 65%),
+                linear-gradient(to right, rgba(139, 92, 246, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.12) 1px, transparent 1px);
+            background-size: 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        /* Glowing Emerald Install Button */
+        .btn-install-glow {
+            background: linear-gradient(90deg, #00e65b 0%, #00d25b 50%, #00c458 100%);
+            box-shadow: 0 0 28px rgba(0, 230, 91, 0.36), 0 4px 16px rgba(0, 200, 83, 0.25);
+            transition: all 0.22s ease;
+        }
+
+        .btn-install-glow:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 38px rgba(0, 230, 91, 0.55), 0 6px 22px rgba(0, 200, 83, 0.35);
+            filter: brightness(1.05);
+        }
+
+        .btn-install-glow:active {
+            transform: scale(0.985);
+        }
+
+        /* Red Pointer Arrow Bounce */
+        @keyframes pointerBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(7px); }
+        }
+
+        .animate-arrow-bounce {
+            animation: pointerBounce 1.15s infinite ease-in-out;
+        }
+
+        /* Card Top Subtle Gradient Line */
+        .install-card-surface {
+            background: linear-gradient(180deg, #131020 0%, #0d0b14 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-500 selection:text-black overflow-x-hidden">
+
+    <!-- =========================================================================
+         EASY CONFIGURATION (APNA VIDEO AUR INSTALL LINK YAHAN CHANGE KAREIN)
+         ========================================================================= -->
+    <script>
+        const SITE_CONFIG = {
+            // Agar aapke paas apni MP4 video ka direct link hai toh yahan paste karein (e.g. "https://example.com/guide.mp4")
+            // Khali "" chhodne par built-in interactive tutorial preview chalega jo screenshot aur video mein dikh raha hai.
+            CUSTOM_VIDEO_URL: "",
+
+            // Jab user final link copy kare ya redirect kare toh kaunsa proxy URL milega:
+            GENERATED_PROXY_URL: "https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128",
+
+            // Agar aap "Install" par click karte hi kisi external URL par bhejna chahte hain toh yahan set karein,
+            // warna "#" rakhein taaki interactive 4-step modal flow khule.
+            CUSTOM_INSTALL_URL: "https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128",
+
+            // Video ki total length seconds mein (default 49s jaise video mein 0:00 / 0:49 dikh raha hai)
+            VIDEO_DURATION_SECONDS: 49
+        };
+    </script>
+
+    <!-- Reusable SVG Artwork for Free Fire / Itachi Square Character Emblem -->
+    <svg class="hidden" aria-hidden="true">
+        <defs>
+            <g id="itachi-ff-art">
+                <!-- Sky / Blood Moon Cyber Gradient Background -->
+                <rect x="0" y="0" width="120" height="120" fill="#1b0918"/>
+                <circle cx="34" cy="34" r="22" fill="#e11d48" opacity="0.88"/>
+                <circle cx="34" cy="34" r="27" fill="none" stroke="#fb7185" stroke-width="1.2" opacity="0.4"/>
+                <!-- Silhouetted Birds -->
+                <path d="M62 24c4-3 8-3 12 0-3-1-7-1-12 0zm18-8c3-2 7-2 10 0-3-1-6-1-10 0z" fill="#09050b"/>
+                <!-- Akatsuki Cloud Accent -->
+                <path d="M76 84c0-5 4-9 9-9 1-4 5-7 10-7 6 0 11 5 11 11 4 1 7 4 7 8 0 5-4 9-9 9H84c-4 0-8-4-8-10z" fill="#dc2626" opacity="0.28"/>
+                <!-- Character Cloak & Collar -->
+                <path d="M18 120c4-28 18-52 38-64l24 14c12 14 20 30 24 50H18z" fill="#120c18"/>
+                <path d="M44 58l14 14 14-12" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Character Head & Headband -->
+                <ellipse cx="56" cy="48" rx="14" ry="17" fill="#f3c6b6"/>
+                <path d="M41 44c0-13 8-22 20-22 10 0 17 7 18 18-5-3-12-4-19-2-7 2-13 5-19 6z" fill="#0b0912"/>
+                <rect x="42" y="38" width="28" height="6" rx="2" fill="#94a3b8"/>
+                <line x1="52" y1="38" x2="52" y2="44" stroke="#0f172a" stroke-width="1.5"/>
+                <line x1="60" y1="38" x2="60" y2="44" stroke="#0f172a" stroke-width="1.5"/>
+                <!-- Hair Strands & Intense Gaze -->
+                <path d="M43 44c-3 8-4 17-2 26M69 44c2 7 3 15 2 23" stroke="#0b0912" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="51" cy="49" r="1.8" fill="#dc2626"/>
+                <circle cx="61" cy="49" r="1.8" fill="#dc2626"/>
+                <!-- Bottom-Right Gaming Emblem Badge -->
+                <rect x="86" y="88" width="28" height="28" rx="6" fill="#09070d" stroke="#fb7185" stroke-opacity="0.5"/>
+                <path d="M93 108c1-7 6-12 13-13-2 4-1 8 2 10-4 1-7 3-8 6-3-1-5-2-7-3z" fill="#f43f5e"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- TOP WRAPPER (NAVBAR + QUICK TABS + MARQUEE) -->
+    <div>
+        <!-- 1. TOP NAVBAR -->
+        <header class="w-full bg-[#08070d]/95 border-b border-white/[0.06] px-4 sm:px-8 h-14 flex items-center justify-between">
+            <!-- Left: 4 Colored Dots + PROXY SERVER -->
+            <a href="#" class="flex items-center gap-3 select-none">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#ff7a00]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#ffd000]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#00e5ff]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#ff3b9a]"></span>
+                </div>
+                <span class="text-xs sm:text-sm font-extrabold tracking-[0.12em] text-white uppercase">
+                    PROXY SERVER
+                </span>
+            </a>
+
+            <!-- Right: Purple Pill Live Counter -->
+            <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#171226] border border-[#6d28d9]/45 shadow-[0_0_16px_rgba(124,58,237,0.22)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#c084fc] animate-pulse"></span>
+                <span id="live-counter" class="font-mono text-[11px] font-semibold text-[#d8b4fe]">
+                    1,538 Live
+                </span>
+            </div>
+        </header>
+
+        <!-- 2. TOP QUICK-TAB STRIP -->
+        <nav aria-label="Quick navigation tabs" class="w-full bg-[#0c0a14] border-b border-white/[0.06] px-4 sm:px-8 py-2 flex items-center justify-between gap-2 overflow-x-auto">
+            <div class="flex items-center gap-2 mx-auto sm:mx-0">
+                <button type="button" data-quick-tab="fast-access" class="quick-tab-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-purple-600/20 text-purple-200 border border-purple-500/40 hover:bg-purple-600/30 transition-colors cursor-pointer whitespace-nowrap">
+                    Fast Access
+                </button>
+                <button type="button" data-quick-tab="pro-login" class="quick-tab-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white hover:border-purple-500/30 transition-colors cursor-pointer whitespace-nowrap">
+                    Pro Login
+                </button>
+                <a href="#watch-install-section" data-quick-tab="watch-install" class="quick-tab-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition-colors whitespace-nowrap">
+                    Watch &amp; Install
+                </a>
+            </div>
+            <span class="hidden md:inline-flex items-center gap-1.5 font-mono text-[10px] text-slate-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                NODE: ASIA-FF-04 · 14ms
+            </span>
+        </nav>
+
+        <!-- 3. CONTINUOUS SCROLLING MARQUEE BAR -->
+        <div class="w-full bg-[#0a0911] border-b border-white/[0.06] py-2 overflow-hidden select-none">
+            <div class="marquee-track flex items-center text-[11px] font-medium text-slate-400 tracking-wide">
+                <!-- Set 1 -->
+                <div class="flex items-center gap-6 px-3">
+                    <span>Guide Video</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Watch &amp; Install</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Connection</span>
+                    <span class="text-slate-600">—</span>
+                    <span class="font-bold text-[#ff9e00] tracking-wider">PROXY SERVER</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Access</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Guide Video</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Watch &amp; Install</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Connection</span>
+                    <span class="text-slate-600">—</span>
+                    <span class="font-bold text-[#ff9e00] tracking-wider">PROXY SERVER</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Access</span>
+                    <span class="text-slate-600">—</span>
+                </div>
+                <!-- Set 2 (Duplicate for seamless loop) -->
+                <div class="flex items-center gap-6 px-3" aria-hidden="true">
+                    <span>Guide Video</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Watch &amp; Install</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Connection</span>
+                    <span class="text-slate-600">—</span>
+                    <span class="font-bold text-[#ff9e00] tracking-wider">PROXY SERVER</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Access</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Guide Video</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Watch &amp; Install</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Connection</span>
+                    <span class="text-slate-600">—</span>
+                    <span class="font-bold text-[#ff9e00] tracking-wider">PROXY SERVER</span>
+                    <span class="text-slate-600">—</span>
+                    <span>Fast Access</span>
+                    <span class="text-slate-600">—</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MAIN 2-COLUMN CONTENT AREA -->
+    <main id="watch-install-section" class="w-full max-w-[1140px] mx-auto px-4 sm:px-6 py-8 lg:py-10 flex-grow flex items-center">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            <!-- LEFT COLUMN: STEP 01 — WATCH (7 Columns on Desktop) -->
+            <div class="lg:col-span-7 flex flex-col">
+                <!-- Step Label -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-[1.5px] bg-purple-500/70"></span>
+                        <span class="font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
+                            STEP 01 — WATCH
+                        </span>
+                    </div>
+                    <span id="demo-scene-tag" class="font-mono text-[10px] text-purple-300/80 uppercase tracking-wider">
+                        GUIDE PREVIEW · 0:49
+                    </span>
+                </div>
+
+                <!-- Dark Video Player Box -->
+                <div id="player-box" class="relative w-full aspect-[16/10] sm:aspect-[16/9.6] rounded-2xl overflow-hidden border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)] video-cyber-grid group select-none">
+
+                    <!-- Real HTML5 Video (Activated automatically if CUSTOM_VIDEO_URL is provided) -->
+                    <video id="real-mp4-player" class="hidden w-full h-full object-contain bg-black" playsinline preload="metadata"></video>
+
+                    <!-- Built-in Exact Screenshot & Video Flow Tutorial Preview Layer -->
+                    <div id="built-in-guide-stage" class="relative w-full h-full flex items-center justify-center overflow-hidden">
+                        <!-- Corner Frame Accents -->
+                        <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-purple-500/40 rounded-tl-md pointer-events-none"></div>
+                        <div class="absolute bottom-14 right-3 w-5 h-5 border-b-2 border-r-2 border-purple-500/40 rounded-br-md pointer-events-none"></div>
+
+                        <!-- Top-Right Red "• VIDEO" Badge -->
+                        <div class="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1f0b12]/90 border border-rose-500/40 shadow-md">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                            <span class="font-mono text-[10px] font-bold tracking-widest text-rose-400 uppercase">VIDEO</span>
+                        </div>
+
+                        <!-- Center Vertical Phone/Guide Screen Mockup (Matching Screenshot + Free Fire / Itachi Emblem) -->
+                        <div class="relative h-[94%] aspect-[9/16] bg-[#08070d] border-x border-white/15 shadow-2xl flex flex-col justify-between p-2.5 overflow-hidden">
+                            <!-- Mini Mockup Top Bar -->
+                            <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+                                <div class="flex items-center gap-1">
+                                    <span class="w-1 h-1 rounded-full bg-orange-500"></span>
+                                    <span class="w-1 h-1 rounded-full bg-yellow-400"></span>
+                                    <span class="w-1 h-1 rounded-full bg-cyan-400"></span>
+                                    <span class="text-[6px] font-extrabold tracking-wider text-white ml-0.5">PROXY SERVER</span>
+                                </div>
+                                <span class="text-[5px] px-1.5 py-0.5 rounded-full bg-purple-900/60 text-purple-300 font-mono">• 1,538 LIVE</span>
+                            </div>
+
+                            <!-- Mini Mockup Inner Gameplay & Guide Screen with Uploaded Free Fire / Itachi Icon -->
+                            <div class="my-1.5 rounded-lg bg-gradient-to-b from-[#160b24] via-[#0c1222] to-[#080b14] border border-purple-500/30 p-2 flex flex-col items-center relative">
+                                <div class="w-14 h-20 rounded-md bg-[#07060d] border border-rose-500/35 flex flex-col items-center justify-center p-1 shadow-inner overflow-hidden relative">
+                                    <svg class="w-full h-full rounded-[3px]" viewBox="0 0 120 120">
+                                        <use href="#itachi-ff-art"></use>
+                                    </svg>
+                                    <span class="absolute bottom-0.5 inset-x-0 bg-black/75 text-[4.5px] font-mono text-rose-300 uppercase tracking-tighter text-center py-0.5">
+                                        FF PROXY DEMO
+                                    </span>
+                                </div>
+                                <span id="mini-screen-step" class="mt-1 text-[5px] font-mono text-cyan-300 uppercase tracking-tighter text-center">
+                                    STEP 1: WATCH GUIDE
+                                </span>
+                                <!-- Mini Progress Bar -->
+                                <div class="w-full mt-1.5 flex items-center gap-1 text-[5px] text-slate-400 font-mono">
+                                    <span id="mini-time-label">0:00 / 0:49</span>
+                                    <div class="flex-1 h-0.5 bg-white/20 rounded-full overflow-hidden">
+                                        <div id="mini-progress-bar" class="h-full bg-emerald-400 w-1/6"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mini Mockup Watch & Install + Green Button -->
+                            <div class="text-center space-y-1 relative">
+                                <div class="text-[7px] font-extrabold text-amber-400 tracking-wide">WATCH &amp; INSTALL</div>
+                                <div class="text-[5px] text-slate-400">Complete the video to unlock PROXY SERVER</div>
+                                <div class="w-full py-1.5 rounded-full bg-[#00e65b] text-black font-extrabold text-[7px] flex items-center justify-center gap-1 shadow-[0_0_12px_rgba(0,230,91,0.5)]">
+                                    <span>▶|</span>
+                                    <span>Install</span>
+                                </div>
+                            </div>
+
+                            <!-- Mini Mockup Step 02 Card -->
+                            <div class="mt-1.5 rounded-lg bg-[#12101d] border border-white/10 p-1.5 flex items-center gap-1.5">
+                                <div class="w-6 h-6 rounded overflow-hidden border border-purple-500/40 shrink-0">
+                                    <svg class="w-full h-full" viewBox="0 0 120 120">
+                                        <use href="#itachi-ff-art"></use>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex gap-1 mb-0.5">
+                                        <span class="text-[4px] px-1 rounded bg-orange-500/20 text-orange-300">TRENDING</span>
+                                        <span class="text-[4px] px-1 rounded bg-purple-500/20 text-purple-300">VERIFIED</span>
+                                    </div>
+                                    <div class="text-[6px] font-bold text-white truncate">PROXY SERVER</div>
+                                    <div class="text-[4.5px] text-slate-400 truncate">Fast Access • Easy Install • No Ban</div>
+                                </div>
+                            </div>
+
+                            <!-- BIG ANIMATED RED ARROW POINTING TO GREEN INSTALL BUTTON -->
+                            <div id="guide-red-arrow" class="absolute left-1/2 -translate-x-1/2 top-[39%] z-30 pointer-events-none animate-arrow-bounce drop-shadow-[0_6px_14px_rgba(220,38,38,0.85)]">
+                                <svg width="54" height="68" viewBox="0 0 54 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18 4H36V36H48L27 63L6 36H18V4Z" fill="#ef1d1d" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Clickable Play/Pause Hit Area -->
+                        <button type="button" id="stage-click-toggle" aria-label="Play or Pause Guide Video" class="absolute inset-0 z-10 cursor-pointer bg-transparent"></button>
+                    </div>
+
+                    <!-- Bottom Native-Style Dark Video Controls Bar -->
+                    <div class="absolute bottom-0 inset-x-0 z-30 bg-gradient-to-t from-black/95 via-black/80 to-transparent pt-5 pb-2.5 px-4 flex flex-col gap-1.5">
+                        <!-- Progress Scrubber Line -->
+                        <div id="scrubber-bar" class="w-full h-1 bg-white/20 rounded-full overflow-hidden cursor-pointer group/scrub hover:h-1.5 transition-all">
+                            <div id="scrubber-fill" class="h-full bg-white w-0 transition-all duration-100"></div>
+                        </div>
+
+                        <!-- Controls Row -->
+                        <div class="flex items-center justify-between text-white text-xs pt-0.5">
+                            <div class="flex items-center gap-3.5">
+                                <!-- Play / Pause Icon -->
+                                <button type="button" id="btn-play-pause" class="hover:text-emerald-400 transition-colors cursor-pointer" title="Play / Pause">
+                                    <svg id="icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    <svg id="icon-pause" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24">
+                                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                    </svg>
+                                </button>
+
+                                <!-- Timer 0:00 / 0:49 -->
+                                <span id="time-display" class="font-sans text-[12px] font-medium text-slate-200 tracking-tight">
+                                    0:00 / 0:49
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3.5">
+                                <!-- Volume Icon -->
+                                <button type="button" id="btn-mute" class="hover:text-emerald-400 transition-colors cursor-pointer" title="Mute / Unmute">
+                                    <svg id="icon-vol-on" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                    </svg>
+                                    <svg id="icon-vol-off" class="w-4 h-4 fill-current hidden text-rose-400" viewBox="0 0 24 24">
+                                        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                                    </svg>
+                                </button>
+
+                                <!-- Fullscreen Icon -->
+                                <button type="button" id="btn-fullscreen" class="hover:text-emerald-400 transition-colors cursor-pointer" title="Fullscreen">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                                    </svg>
+                                </button>
+
+                                <!-- Three Dots Options Icon -->
+                                <button type="button" id="btn-options" class="hover:text-emerald-400 transition-colors cursor-pointer" title="Playback Speed">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: WATCH & INSTALL + STEP 02 CARD (5 Columns on Desktop) -->
+            <div class="lg:col-span-5 flex flex-col">
+
+                <!-- Top Centered CTA Block -->
+                <div class="text-center flex flex-col items-center">
+                    <h1 class="text-[22px] sm:text-2xl font-extrabold tracking-wide uppercase text-[#ff9f1c]">
+                        WATCH &amp; INSTALL
+                    </h1>
+
+                    <p class="text-xs sm:text-[13px] text-slate-400 mt-1">
+                        Complete the video to unlock PROXY SERVER
+                    </p>
+
+                    <p class="text-xs font-medium text-slate-400 mt-2">
+                        <span id="hourly-installs" class="text-[#d946ef] font-bold">4,945</span> installs in last hour
+                    </p>
+
+                    <!-- Bright Glowing Emerald Pill Install Button -->
+                    <a
+                        id="main-install-btn"
+                        href="#"
+                        class="mt-4 w-full py-3.5 px-6 rounded-full btn-install-glow text-[#04140a] font-extrabold text-[15px] tracking-wide flex items-center justify-center gap-2 cursor-pointer select-none"
+                    >
+                        <!-- Play/Skip Icon matching screenshot -->
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                        </svg>
+                        <span>Install</span>
+                    </a>
+                </div>
+
+                <!-- Step 02 Label -->
+                <div class="flex items-center gap-2 mt-6 mb-3">
+                    <span class="w-3.5 h-[1.5px] bg-purple-500/70"></span>
+                    <span class="font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
+                        STEP 02 — INSTALL
+                    </span>
+                </div>
+
+                <!-- Dark App Info Card -->
+                <div class="install-card-surface rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
+                    <!-- Subtle Top Gradient Highlight -->
+                    <div class="absolute top-0 inset-x-8 h-[1.5px] bg-gradient-to-r from-orange-500/60 via-purple-500/60 to-cyan-500/60"></div>
+
+                    <!-- App Icon Box Featuring Square Free Fire / Itachi Emblem in Glowing Purple/Cyber Frame -->
+                    <div class="w-[78px] h-[78px] rounded-2xl bg-[#0b0914] border border-purple-500/50 shadow-[0_0_28px_rgba(168,85,247,0.32)] flex items-center justify-center p-1 mb-4 relative">
+                        <svg class="w-full h-full rounded-xl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <use href="#itachi-ff-art"></use>
+                        </svg>
+                        <span class="absolute -bottom-1.5 px-2 py-0.5 rounded-full bg-[#1a102e] border border-purple-400/40 text-[7px] font-mono font-bold tracking-wider text-purple-200 uppercase">
+                            FF PROXY
+                        </span>
+                    </div>
+
+                    <!-- TRENDING & VERIFIED Pills -->
+                    <div class="flex items-center justify-center gap-2 mb-2.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#24160d] border border-[#f97316]/45 text-[9.5px] font-bold tracking-wider text-[#fb923c] uppercase">
+                            TRENDING
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#1a132e] border border-[#8b5cf6]/45 text-[9.5px] font-bold tracking-wider text-[#a78bfa] uppercase">
+                            VERIFIED
+                        </span>
+                    </div>
+
+                    <!-- Card Main Title -->
+                    <h2 class="text-lg sm:text-xl font-extrabold tracking-wide text-white uppercase">
+                        PROXY SERVER
+                    </h2>
+
+                    <!-- Subtitle -->
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1">
+                        PROXY SERVER &middot; Fast Access &middot; Easy Install &middot; No Ban
+                    </p>
+
+                    <!-- Rating Row (4.9 Stars) -->
+                    <div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#151221] border border-white/[0.06]">
+                        <div class="flex items-center text-amber-400 text-xs leading-none">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <span class="font-mono text-[11px] font-bold text-white">4.9</span>
+                        <span class="text-[10px] text-slate-500">(12.4k)</span>
+                    </div>
+
+                    <!-- Status Line ("Watch the guide before continuing") -->
+                    <div id="guide-status-row" class="mt-3.5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-purple-300/90">
+                        <svg id="guide-status-icon" class="w-3.5 h-3.5 text-purple-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 18v3"/>
+                        </svg>
+                        <span id="guide-status-text">Watch the guide before continuing</span>
+                    </div>
+
+                    <!-- Live Comments Ticker Box -->
+                    <div class="w-full mt-3.5 rounded-xl bg-[#0b0912] border border-white/[0.07] p-2.5 text-left">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                                Live Comments
+                            </span>
+                            <span id="live-comment-watchers" class="font-mono text-[10px] text-slate-400">
+                                1,484 watching
+                            </span>
+                        </div>
+                        <div id="live-comment-feed" class="h-11 overflow-hidden flex flex-col justify-center text-[11px] text-slate-200 transition-all duration-300">
+                            <div class="flex items-center gap-2 truncate">
+                                <span class="w-5 h-5 rounded-full bg-purple-600/30 border border-purple-400/30 text-[9px] font-bold text-purple-200 flex items-center justify-center shrink-0">R</span>
+                                <span class="truncate"><strong class="text-white">RohanFF:</strong> <span class="text-slate-300">han bhai proxy server lag gayi, jaldi karo</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom 3 Mini Boxes inside Card -->
+                    <div class="w-full grid grid-cols-3 gap-2.5 mt-4">
+                        <!-- Box 1: FREE / PRICE -->
+                        <div class="bg-[#151221] border border-white/[0.06] rounded-xl py-2.5 px-2 flex flex-col items-center justify-center">
+                            <span class="text-xs sm:text-[13px] font-extrabold text-white tracking-wide">FREE</span>
+                            <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">PRICE</span>
+                        </div>
+
+                        <!-- Box 2: 24/7 / ACCESS -->
+                        <div class="bg-[#151221] border border-white/[0.06] rounded-xl py-2.5 px-2 flex flex-col items-center justify-center">
+                            <span class="text-xs sm:text-[13px] font-extrabold text-[#c084fc] tracking-wide">24/7</span>
+                            <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">ACCESS</span>
+                        </div>
+
+                        <!-- Box 3: External Link / FFProxy -->
+                        <a
+                            id="card-ffproxy-link"
+                            href="#"
+                            class="bg-[#151221] hover:bg-[#1b172b] border border-white/[0.06] hover:border-purple-500/40 rounded-xl py-2.5 px-2 flex flex-col items-center justify-center transition-colors group"
+                        >
+                            <svg class="w-3.5 h-3.5 text-purple-400 group-hover:text-purple-300 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                            <span class="text-[9.5px] font-semibold text-slate-400 group-hover:text-slate-200 tracking-wide">FFProxy</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 5. BOTTOM TRUST FOOTER BAR -->
+    <footer class="w-full border-t border-white/[0.06] py-4 px-4">
+        <div class="max-w-xl mx-auto flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-slate-400">
+            <!-- Virus Free -->
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+                </svg>
+                <span><strong class="text-white font-semibold">Virus</strong> Free</span>
+            </div>
+
+            <!-- Instant Access -->
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+                </svg>
+                <span><strong class="text-white font-semibold">Instant</strong> Access</span>
+            </div>
+
+            <!-- 50k+ Users -->
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <span><strong class="text-white font-semibold">50k+</strong> Users</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MULTI-STEP INTERACTIVE INSTALLATION MODAL (STEP A -> STEP B -> STEP C -> STEP D) -->
+    <div id="install-portal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="install-card-surface rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 relative">
+            <!-- Top Step Indicator -->
+            <div class="flex items-center justify-between pr-7">
+                <div class="flex items-center gap-1.5">
+                    <span id="step-dot-a" class="h-1.5 w-6 rounded-full bg-emerald-400 transition-all"></span>
+                    <span id="step-dot-b" class="h-1.5 w-6 rounded-full bg-white/15 transition-all"></span>
+                    <span id="step-dot-c" class="h-1.5 w-6 rounded-full bg-white/15 transition-all"></span>
+                    <span id="step-dot-d" class="h-1.5 w-6 rounded-full bg-white/15 transition-all"></span>
+                </div>
+                <span id="modal-step-label" class="font-mono text-[10px] text-purple-300 uppercase tracking-wider">
+                    STEP A / 4
+                </span>
+            </div>
+
+            <button type="button" id="close-portal-modal" aria-label="Close modal" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5 cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- STEP A: Log in with WhatsApp -->
+            <div id="flow-step-a" class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl overflow-hidden border border-purple-500/40 shrink-0">
+                        <svg class="w-full h-full" viewBox="0 0 120 120">
+                            <use href="#itachi-ff-art"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">PROXY SERVER UNLOCK</span>
+                        <h3 class="text-base font-extrabold text-white">Log in with WhatsApp</h3>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-[#161224] border border-purple-500/30 p-3.5 space-y-2 text-xs text-slate-200">
+                    <p class="font-semibold text-purple-200">Fast Verification &amp; Instant Delivery</p>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                        After linking WhatsApp, please keep whatsapp connected for over 20 minutes to get more benefits and uninterrupted proxy routing.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                    <div class="rounded-xl bg-[#0b0912] border border-white/[0.06] p-2.5 flex items-center gap-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <span>Anti-Ban Node</span>
+                    </div>
+                    <div class="rounded-xl bg-[#0b0912] border border-white/[0.06] p-2.5 flex items-center gap-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <span>Direct Link</span>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-to-step-b" class="w-full py-3.5 px-5 rounded-full btn-install-glow text-[#04140a] font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Log in with WhatsApp</span>
+                </button>
+            </div>
+
+            <!-- STEP B: Connect WhatsApp (+91 Phone Number + Registering Spinner) -->
+            <div id="flow-step-b" class="hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-purple-300">DEVICE LINKING</span>
+                        <h3 class="text-base font-extrabold text-white">Connect WhatsApp</h3>
+                    </div>
+                    <button type="button" id="btn-back-to-a" class="text-[11px] text-slate-400 hover:text-white underline cursor-pointer">
+                        Back
+                    </button>
+                </div>
+
+                <p class="text-xs text-slate-400">
+                    Enter your WhatsApp phone number to generate your pairing code:
+                </p>
+
+                <div class="flex items-center gap-2 bg-[#08070d] border border-white/15 rounded-xl p-2 focus-within:border-emerald-400/70">
+                    <span class="px-2.5 py-1.5 rounded-lg bg-[#171326] border border-white/10 font-mono text-xs font-bold text-white select-none">
+                        +91
+                    </span>
+                    <input
+                        id="wa-phone-input"
+                        type="tel"
+                        inputmode="numeric"
+                        maxlength="12"
+                        placeholder="8080687595"
+                        class="w-full bg-transparent text-sm font-mono text-white placeholder-slate-600 focus:outline-none px-1"
+                    />
+                </div>
+                <p id="phone-error-msg" class="hidden text-[11px] text-rose-400">
+                    Please enter a valid phone number (at least 8 digits).
+                </p>
+
+                <button type="button" id="btn-continue-wa" class="w-full py-3.5 px-5 rounded-full btn-install-glow text-[#04140a] font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                    <svg id="wa-spinner" class="hidden w-4 h-4 animate-spin text-[#04140a]" viewBox="0 0 24 24" fill="none">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                        <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span id="wa-continue-text">Continue with WhatsApp</span>
+                </button>
+            </div>
+
+            <!-- STEP C: Your Pairing Code (3333-7777 + Copy Code + Instructions) -->
+            <div id="flow-step-c" class="hidden space-y-4">
+                <div class="text-center space-y-1">
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-purple-300">PAIRING VERIFICATION</span>
+                    <h3 class="text-base font-extrabold text-white">Your pairing code</h3>
+                </div>
+
+                <!-- 8-Char Code Box -->
+                <div class="rounded-2xl bg-[#08070d] border border-purple-500/40 p-4 flex flex-col items-center gap-3 shadow-inner">
+                    <div id="pairing-code-display" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.2em] text-white select-all">
+                        3333-7777
+                    </div>
+                    <button type="button" id="btn-copy-pairing-code" class="px-4 py-1.5 rounded-full bg-purple-600/30 hover:bg-purple-600/45 border border-purple-400/40 text-xs font-bold text-purple-100 transition-colors cursor-pointer">
+                        Copy Code
+                    </button>
+                </div>
+
+                <!-- Step-by-Step Instructions Matching Video -->
+                <ol class="text-[11px] text-slate-300 space-y-1.5 bg-[#0b0912] border border-white/[0.07] rounded-xl p-3 list-decimal list-inside leading-relaxed">
+                    <li>Open <strong class="text-white">WhatsApp</strong> and tap <strong class="text-white">Three dots (⋮)</strong> &rarr; <strong class="text-white">Linked devices</strong>.</li>
+                    <li>Tap <strong class="text-white">Link a device</strong> &rarr; <strong class="text-white">Link with phone number instead</strong>.</li>
+                    <li>Enter code <strong class="font-mono text-emerald-400">3333-7777</strong>, then send <strong class="text-emerald-300">"Hi"</strong> in chat to receive your proxy link.</li>
+                </ol>
+
+                <button type="button" id="btn-open-wa-chat" class="w-full py-3 px-5 rounded-full btn-install-glow text-[#04140a] font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
+                    I Entered Code &rarr; Open Chat ("Hi")
+                </button>
+            </div>
+
+            <!-- STEP D: Simulated WhatsApp Chat View (User sends "Hi" -> Receives Proxy Link) -->
+            <div id="flow-step-d" class="hidden space-y-3.5">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full overflow-hidden border border-emerald-400/40">
+                            <svg class="w-full h-full" viewBox="0 0 120 120">
+                                <use href="#itachi-ff-art"></use>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-white leading-tight">FF Proxy Bot</div>
+                            <div class="text-[10px] text-emerald-400">online &middot; verified</div>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-back-to-c" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">
+                        Code
+                    </button>
+                </div>
+
+                <!-- Chat Bubbles Container -->
+                <div id="wa-chat-messages" class="rounded-xl bg-[#070b0a] border border-white/10 p-3 space-y-2.5 min-h-[155px] max-h-[210px] overflow-y-auto text-xs">
+                    <div class="text-[10px] text-center text-slate-500 font-mono">Today &middot; Encrypted Session</div>
+                    <!-- User "Hi" bubble -->
+                    <div class="flex justify-end">
+                        <div class="max-w-[80%] rounded-2xl rounded-tr-sm bg-emerald-600/30 border border-emerald-500/40 px-3 py-1.5 text-white">
+                            <span>Hi</span>
+                            <span class="block text-[9px] text-emerald-200/70 text-right mt-0.5 font-mono">Just now ✓✓</span>
+                        </div>
+                    </div>
+                    <!-- Bot Automated Response with Proxy Link -->
+                    <div id="bot-proxy-reply" class="flex justify-start">
+                        <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-[#161324] border border-purple-500/35 px-3 py-2 text-slate-200 space-y-1.5">
+                            <p class="text-[11px] font-semibold text-emerald-300">Proxy Server Unlocked! ⚡</p>
+                            <p class="text-[11px] text-slate-300 leading-snug">
+                                Here is your active Free Fire proxy server access link:
+                            </p>
+                            <a id="chat-proxy-link" href="https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128" target="_blank" rel="noopener noreferrer" class="block font-mono text-[10px] text-cyan-300 underline break-all bg-black/40 p-1.5 rounded-lg border border-cyan-500/25">
+                                https://opqrst.cyou?invCode=S3BPVQ88&amp;pixel=1128
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Send "Hi" Quick Bar -->
+                <div class="flex items-center gap-2">
+                    <input
+                        id="wa-chat-input"
+                        type="text"
+                        value="Hi"
+                        placeholder="Type Hi..."
+                        class="flex-1 bg-[#08070d] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400"
+                    />
+                    <button type="button" id="btn-send-chat-hi" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs cursor-pointer">
+                        Send
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="btn-copy-proxy-link" class="py-2.5 px-4 rounded-full btn-install-glow text-[#04140a] font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+                        Copy Proxy Link
+                    </button>
+                    <button type="button" id="btn-return-page" class="py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs uppercase tracking-wider cursor-pointer">
+                        Return
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Toast Helper
+            function showToast(text) {
+                const box = document.getElementById('toast-box');
+                const item = document.createElement('div');
+                item.className = 'px-4 py-2.5 rounded-xl bg-[#161324] border border-purple-500/40 text-xs font-medium text-white shadow-2xl transition-all duration-300 opacity-0 translate-y-2';
+                item.textContent = text;
+                box.appendChild(item);
+                requestAnimationFrame(() => item.classList.remove('opacity-0', 'translate-y-2'));
+                setTimeout(() => {
+                    item.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => item.remove(), 300);
+                }, 2600);
+            }
+
+            // Clipboard Helper with execCommand fallback
+            function copyTextToClipboard(text, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg || ('Copied: ' + text));
+                } catch (err) {
+                    showToast('Unable to copy automatically');
+                }
+                document.body.removeChild(ta);
+            }
+
+            // Sync generated proxy URL in Step D
+            const activeProxyUrl = SITE_CONFIG.GENERATED_PROXY_URL || 'https://opqrst.cyou?invCode=S3BPVQ88&pixel=1128';
+            const chatProxyLinkEl = document.getElementById('chat-proxy-link');
+            if (chatProxyLinkEl) {
+                chatProxyLinkEl.textContent = activeProxyUrl;
+                chatProxyLinkEl.href = activeProxyUrl;
+            }
+
+            // =====================================================================
+            // MULTI-STEP INSTALLATION FLOW (STEP A -> STEP B -> STEP C -> STEP D)
+            // =====================================================================
+            const mainInstallBtn = document.getElementById('main-install-btn');
+            const cardFfproxyLink = document.getElementById('card-ffproxy-link');
+            const installModal = document.getElementById('install-portal-modal');
+
+            const stepPanels = {
+                a: document.getElementById('flow-step-a'),
+                b: document.getElementById('flow-step-b'),
+                c: document.getElementById('flow-step-c'),
+                d: document.getElementById('flow-step-d')
+            };
+            const stepDots = {
+                a: document.getElementById('step-dot-a'),
+                b: document.getElementById('step-dot-b'),
+                c: document.getElementById('step-dot-c'),
+                d: document.getElementById('step-dot-d')
+            };
+            const modalStepLabel = document.getElementById('modal-step-label');
+
+            function goToModalStep(stepKey) {
+                Object.keys(stepPanels).forEach((k) => {
+                    stepPanels[k].classList.toggle('hidden', k !== stepKey);
+                    const active = ['a', 'b', 'c', 'd'].indexOf(k) <= ['a', 'b', 'c', 'd'].indexOf(stepKey);
+                    stepDots[k].classList.toggle('bg-emerald-400', active);
+                    stepDots[k].classList.toggle('bg-white/15', !active);
+                });
+                const labels = {
+                    a: 'STEP A / 4 · LOGIN',
+                    b: 'STEP B / 4 · CONNECT',
+                    c: 'STEP C / 4 · PAIR CODE',
+                    d: 'STEP D / 4 · WHATSAPP'
+                };
+                if (modalStepLabel) modalStepLabel.textContent = labels[stepKey] || 'STEP A / 4';
+            }
+
+            function openInstallModal(startStep = 'a') {
+                if (SITE_CONFIG.CUSTOM_INSTALL_URL && SITE_CONFIG.CUSTOM_INSTALL_URL !== '#') {
+                    window.open(SITE_CONFIG.CUSTOM_INSTALL_URL, '_blank', 'noopener,noreferrer');
+                    return;
+                }
+                goToModalStep(startStep);
+                installModal.classList.remove('hidden');
+                installModal.classList.add('flex');
+            }
+
+            function closeInstallModal() {
+                installModal.classList.add('hidden');
+                installModal.classList.remove('flex');
+            }
+
+            if (SITE_CONFIG.CUSTOM_INSTALL_URL && SITE_CONFIG.CUSTOM_INSTALL_URL !== '#') {
+                mainInstallBtn.href = SITE_CONFIG.CUSTOM_INSTALL_URL;
+                cardFfproxyLink.href = SITE_CONFIG.CUSTOM_INSTALL_URL;
+            }
+
+            mainInstallBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openInstallModal('a');
+            });
+
+            cardFfproxyLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openInstallModal('a');
+            });
+
+            document.getElementById('close-portal-modal').addEventListener('click', closeInstallModal);
+            installModal.addEventListener('click', (e) => {
+                if (e.target === installModal) closeInstallModal();
+            });
+
+            // Quick Tabs Behavior
+            document.querySelectorAll('.quick-tab-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.getAttribute('data-quick-tab');
+                    document.querySelectorAll('.quick-tab-btn').forEach((b) => {
+                        b.classList.remove('bg-purple-600/20', 'text-purple-200', 'border-purple-500/40');
+                        b.classList.add('bg-white/[0.03]', 'text-slate-400', 'border-white/[0.07]');
+                    });
+                    btn.classList.remove('bg-white/[0.03]', 'text-slate-400', 'border-white/[0.07]');
+                    btn.classList.add('bg-purple-600/20', 'text-purple-200', 'border-purple-500/40');
+
+                    if (tab === 'fast-access') {
+                        openInstallModal('a');
+                    } else if (tab === 'pro-login') {
+                        openInstallModal('b');
+                    }
+                });
+            });
+
+            // Step A -> Step B
+            document.getElementById('btn-to-step-b').addEventListener('click', () => {
+                goToModalStep('b');
+                setTimeout(() => document.getElementById('wa-phone-input')?.focus(), 80);
+            });
+
+            // Step B -> Step A
+            document.getElementById('btn-back-to-a').addEventListener('click', () => {
+                goToModalStep('a');
+            });
+
+            // Step B: Continue with WhatsApp ("Registering..." spinner -> Step C)
+            const waPhoneInput = document.getElementById('wa-phone-input');
+            const phoneErrorMsg = document.getElementById('phone-error-msg');
+            const btnContinueWa = document.getElementById('btn-continue-wa');
+            const waSpinner = document.getElementById('wa-spinner');
+            const waContinueText = document.getElementById('wa-continue-text');
+            let isRegisteringWa = false;
+
+            btnContinueWa.addEventListener('click', () => {
+                if (isRegisteringWa) return;
+                const digitsOnly = (waPhoneInput.value || '').replace(/\D/g, '');
+                if (digitsOnly.length < 8) {
+                    phoneErrorMsg.classList.remove('hidden');
+                    waPhoneInput.focus();
+                    return;
+                }
+                phoneErrorMsg.classList.add('hidden');
+                isRegisteringWa = true;
+                waSpinner.classList.remove('hidden');
+                waContinueText.textContent = 'Registering...';
+
+                setTimeout(() => {
+                    isRegisteringWa = false;
+                    waSpinner.classList.add('hidden');
+                    waContinueText.textContent = 'Continue with WhatsApp';
+                    goToModalStep('c');
+                    showToast('Pairing code generated: 3333-7777');
+                }, 1400);
+            });
+
+            // Step C: Copy Code
+            document.getElementById('btn-copy-pairing-code').addEventListener('click', () => {
+                const codeText = document.getElementById('pairing-code-display').textContent.trim();
+                copyTextToClipboard(codeText, 'Pairing code copied: ' + codeText);
+            });
+
+            // Step C -> Step D
+            document.getElementById('btn-open-wa-chat').addEventListener('click', () => {
+                goToModalStep('d');
+            });
+
+            // Step D -> Step C
+            document.getElementById('btn-back-to-c').addEventListener('click', () => {
+                goToModalStep('c');
+            });
+
+            // Step D: Send "Hi" in simulated WhatsApp chat & trigger automated proxy link reply
+            const waChatMessages = document.getElementById('wa-chat-messages');
+            const waChatInput = document.getElementById('wa-chat-input');
+
+            function appendUserAndBotMessage(msgText) {
+                const clean = (msgText || 'Hi').trim() || 'Hi';
+                const userRow = document.createElement('div');
+                userRow.className = 'flex justify-end';
+                userRow.innerHTML = `
+                    <div class="max-w-[80%] rounded-2xl rounded-tr-sm bg-emerald-600/30 border border-emerald-500/40 px-3 py-1.5 text-white">
+                        <span></span>
+                        <span class="block text-[9px] text-emerald-200/70 text-right mt-0.5 font-mono">Now ✓✓</span>
+                    </div>
+                `;
+                userRow.querySelector('span').textContent = clean;
+                waChatMessages.appendChild(userRow);
+                waChatMessages.scrollTop = waChatMessages.scrollHeight;
+
+                setTimeout(() => {
+                    const botRow = document.createElement('div');
+                    botRow.className = 'flex justify-start';
+                    botRow.innerHTML = `
+                        <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-[#161324] border border-purple-500/35 px-3 py-2 text-slate-200 space-y-1">
+                            <p class="text-[11px] font-semibold text-emerald-300">Proxy Server Active ⚡</p>
+                            <a href="${activeProxyUrl}" target="_blank" rel="noopener noreferrer" class="block font-mono text-[10px] text-cyan-300 underline break-all bg-black/40 p-1.5 rounded-lg border border-cyan-500/25">
+                                ${activeProxyUrl}
+                            </a>
+                        </div>
+                    `;
+                    waChatMessages.appendChild(botRow);
+                    waChatMessages.scrollTop = waChatMessages.scrollHeight;
+                }, 450);
+            }
+
+            document.getElementById('btn-send-chat-hi').addEventListener('click', () => {
+                appendUserAndBotMessage(waChatInput.value);
+                waChatInput.value = 'Hi';
+            });
+
+            waChatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    appendUserAndBotMessage(waChatInput.value);
+                    waChatInput.value = 'Hi';
+                }
+            });
+
+            document.getElementById('btn-copy-proxy-link').addEventListener('click', () => {
+                copyTextToClipboard(activeProxyUrl, 'Proxy link copied to clipboard!');
+            });
+
+            document.getElementById('btn-return-page').addEventListener('click', () => {
+                closeInstallModal();
+                showToast('Returned to PROXY SERVER');
+            });
+
+            // =====================================================================
+            // VIDEO PLAYER LOGIC (0:00 / 0:49 + BUILT-IN GUIDE & CUSTOM MP4 URL)
+            // =====================================================================
+            const realVideo = document.getElementById('real-mp4-player');
+            const builtInStage = document.getElementById('built-in-guide-stage');
+            const btnPlayPause = document.getElementById('btn-play-pause');
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            const timeDisplay = document.getElementById('time-display');
+            const miniTimeLabel = document.getElementById('mini-time-label');
+            const scrubberBar = document.getElementById('scrubber-bar');
+            const scrubberFill = document.getElementById('scrubber-fill');
+            const miniProgressBar = document.getElementById('mini-progress-bar');
+            const miniScreenStep = document.getElementById('mini-screen-step');
+            const demoSceneTag = document.getElementById('demo-scene-tag');
+            const btnMute = document.getElementById('btn-mute');
+            const iconVolOn = document.getElementById('icon-vol-on');
+            const iconVolOff = document.getElementById('icon-vol-off');
+            const btnFullscreen = document.getElementById('btn-fullscreen');
+            const btnOptions = document.getElementById('btn-options');
+            const guideStatusText = document.getElementById('guide-status-text');
+            const guideStatusRow = document.getElementById('guide-status-row');
+
+            const useRealVideo = Boolean(SITE_CONFIG.CUSTOM_VIDEO_URL && SITE_CONFIG.CUSTOM_VIDEO_URL.trim() !== '');
+            let isPlaying = false;
+            let isMuted = false;
+            let playbackSpeed = 1;
+            let elapsed = 0;
+            const duration = SITE_CONFIG.VIDEO_DURATION_SECONDS || 49;
+            let timerInterval = null;
+
+            function formatTime(sec) {
+                const s = Math.floor(sec);
+                const mins = Math.floor(s / 60);
+                const rem = s % 60;
+                return `${mins}:${rem < 10 ? '0' + rem : rem}`;
+            }
+
+            function markGuideCompleted() {
+                guideStatusText.textContent = 'Guide completed · Ready to install';
+                guideStatusRow.classList.remove('text-purple-300/90');
+                guideStatusRow.classList.add('text-emerald-400');
+            }
+
+            function syncPlayUI(playing) {
+                isPlaying = playing;
+                if (playing) {
+                    iconPlay.classList.add('hidden');
+                    iconPause.classList.remove('hidden');
+                } else {
+                    iconPause.classList.add('hidden');
+                    iconPlay.classList.remove('hidden');
+                }
+            }
+
+            if (useRealVideo) {
+                builtInStage.classList.add('hidden');
+                realVideo.classList.remove('hidden');
+                realVideo.src = SITE_CONFIG.CUSTOM_VIDEO_URL;
+
+                realVideo.addEventListener('timeupdate', () => {
+                    const dur = realVideo.duration || duration;
+                    const cur = realVideo.currentTime || 0;
+                    const pct = (cur / dur) * 100;
+                    scrubberFill.style.width = `${pct}%`;
+                    timeDisplay.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+                    if (pct >= 90) markGuideCompleted();
+                });
+
+                realVideo.addEventListener('ended', () => {
+                    syncPlayUI(false);
+                    markGuideCompleted();
+                });
+
+                function toggleRealVideo() {
+                    if (realVideo.paused) {
+                        realVideo.play();
+                        syncPlayUI(true);
+                    } else {
+                        realVideo.pause();
+                        syncPlayUI(false);
+                    }
+                }
+
+                btnPlayPause.addEventListener('click', toggleRealVideo);
+                realVideo.addEventListener('click', toggleRealVideo);
+
+                scrubberBar.addEventListener('click', (e) => {
+                    const rect = scrubberBar.getBoundingClientRect();
+                    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                    if (realVideo.duration) {
+                        realVideo.currentTime = ratio * realVideo.duration;
+                    }
+                });
+
+                btnMute.addEventListener('click', () => {
+                    realVideo.muted = !realVideo.muted;
+                    iconVolOn.classList.toggle('hidden', realVideo.muted);
+                    iconVolOff.classList.toggle('hidden', !realVideo.muted);
+                });
+
+                btnOptions.addEventListener('click', () => {
+                    playbackSpeed = playbackSpeed === 1 ? 1.5 : playbackSpeed === 1.5 ? 2 : 1;
+                    realVideo.playbackRate = playbackSpeed;
+                    showToast(`Playback speed: ${playbackSpeed}x`);
+                });
+            } else {
+                function updateSimUI() {
+                    const pct = Math.min(100, (elapsed / duration) * 100);
+                    const formatted = `${formatTime(elapsed)} / ${formatTime(duration)}`;
+                    scrubberFill.style.width = `${pct}%`;
+                    miniProgressBar.style.width = `${Math.max(12, pct)}%`;
+                    timeDisplay.textContent = formatted;
+                    if (miniTimeLabel) miniTimeLabel.textContent = formatted;
+
+                    if (elapsed < 12) {
+                        miniScreenStep.textContent = 'STEP 1: WATCH GUIDE';
+                        if (demoSceneTag) demoSceneTag.textContent = 'LOBBY & GUIDE · 0:49';
+                    } else if (elapsed < 26) {
+                        miniScreenStep.textContent = 'STEP 2: CONNECT WA';
+                        if (demoSceneTag) demoSceneTag.textContent = 'WHATSAPP LINK · 0:49';
+                    } else if (elapsed < 38) {
+                        miniScreenStep.textContent = 'STEP 3: CODE 3333-7777';
+                        if (demoSceneTag) demoSceneTag.textContent = 'PAIRING CODE · 0:49';
+                    } else {
+                        miniScreenStep.textContent = 'STEP 4: PROXY LINK READY';
+                        if (demoSceneTag) demoSceneTag.textContent = 'LINK UNLOCKED · 0:49';
+                    }
+
+                    if (elapsed >= duration - 2) {
+                        markGuideCompleted();
+                    }
+                }
+
+                function toggleSimPlay() {
+                    if (elapsed >= duration) {
+                        elapsed = 0;
+                    }
+                    if (!isPlaying) {
+                        syncPlayUI(true);
+                        timerInterval = setInterval(() => {
+                            elapsed += 0.25 * playbackSpeed;
+                            if (elapsed >= duration) {
+                                elapsed = duration;
+                                clearInterval(timerInterval);
+                                syncPlayUI(false);
+                                markGuideCompleted();
+                                showToast('Guide video completed! Tap Install now.');
+                            }
+                            updateSimUI();
+                        }, 250);
+                    } else {
+                        clearInterval(timerInterval);
+                        syncPlayUI(false);
+                    }
+                }
+
+                btnPlayPause.addEventListener('click', toggleSimPlay);
+                document.getElementById('stage-click-toggle').addEventListener('click', toggleSimPlay);
+
+                scrubberBar.addEventListener('click', (e) => {
+                    const rect = scrubberBar.getBoundingClientRect();
+                    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                    elapsed = ratio * duration;
+                    updateSimUI();
+                });
+
+                btnMute.addEventListener('click', () => {
+                    isMuted = !isMuted;
+                    iconVolOn.classList.toggle('hidden', isMuted);
+                    iconVolOff.classList.toggle('hidden', !isMuted);
+                    showToast(isMuted ? 'Audio muted' : 'Audio unmuted');
+                });
+
+                btnOptions.addEventListener('click', () => {
+                    playbackSpeed = playbackSpeed === 1 ? 1.5 : playbackSpeed === 1.5 ? 2 : 1;
+                    showToast(`Playback speed: ${playbackSpeed}x`);
+                });
+            }
+
+            // Fullscreen Button
+            btnFullscreen.addEventListener('click', () => {
+                const playerBox = document.getElementById('player-box');
+                if (!document.fullscreenElement) {
+                    playerBox.requestFullscreen?.().catch(() => {});
+                } else {
+                    document.exitFullscreen?.().catch(() => {});
+                }
+            });
+
+            // Live Comments Rotation Ticker
+            const commentsList = [
+                { initial: 'R', user: 'RohanFF', text: 'han bhai proxy server lag gayi, jaldi karo' },
+                { initial: 'A', user: 'Aman_YT', text: 'omg proxy server unlock ho gaya | proxy server mil gaya 🔥🔥' },
+                { initial: 'K', user: 'Karan99', text: '3333-7777 code dalte hi link aa gaya whatsapp pe' },
+                { initial: 'S', user: 'Sagar_OP', text: 'low ping smooth chal raha hai lobby mein' }
+            ];
+            let commentIdx = 0;
+            const liveCommentFeed = document.getElementById('live-comment-feed');
+            const liveCommentWatchers = document.getElementById('live-comment-watchers');
+
+            setInterval(() => {
+                commentIdx = (commentIdx + 1) % commentsList.length;
+                const c = commentsList[commentIdx];
+                if (liveCommentFeed) {
+                    liveCommentFeed.innerHTML = `
+                        <div class="flex items-center gap-2 truncate">
+                            <span class="w-5 h-5 rounded-full bg-purple-600/30 border border-purple-400/30 text-[9px] font-bold text-purple-200 flex items-center justify-center shrink-0">${c.initial}</span>
+                            <span class="truncate"><strong class="text-white">${c.user}:</strong> <span class="text-slate-300">${c.text}</span></span>
+                        </div>
+                    `;
+                }
+                if (liveCommentWatchers) {
+                    const watchers = 1484 + Math.floor(Math.random() * 19) - 9;
+                    liveCommentWatchers.textContent = `${watchers.toLocaleString()} watching`;
+                }
+            }, 3200);
+
+            // Subtle Live Counter Fluctuation (around 1,538 Live) & Hourly Installs (~4,945)
+            let hourlyInstallsCount = 4945;
+            setInterval(() => {
+                const delta = Math.floor(Math.random() * 5) - 2;
+                const count = 1538 + delta;
+                const liveCounterEl = document.getElementById('live-counter');
+                if (liveCounterEl) liveCounterEl.textContent = `${count.toLocaleString()} Live`;
+
+                hourlyInstallsCount += Math.random() > 0.45 ? 1 : 0;
+                const installsEl = document.getElementById('hourly-installs');
+                if (installsEl) installsEl.textContent = hourlyInstallsCount.toLocaleString();
+            }, 4000);
+        });
+    </script>
 </body>
 </html>
