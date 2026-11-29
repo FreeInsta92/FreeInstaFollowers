@@ -324,6 +324,8 @@
             if (fallbackVideoLink) fallbackVideoLink.href = rawVideoUrl;
 
             const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(rawVideoUrl);
+            let embedUrl = rawVideoUrl;
+            let videoStarted = false;
 
             if (isDirectVideo && videoEl) {
                 if (embedEl) embedEl.classList.add('hidden');
@@ -340,7 +342,6 @@
                 embedEl.classList.remove('hidden');
 
                 // Kapwing video page URL ko embed URL mein convert karne ka try
-                let embedUrl = rawVideoUrl;
                 const kapwingMatch = rawVideoUrl.match(/kapwing\.com\/videos\/([a-zA-Z0-9]+)/i);
                 if (kapwingMatch && kapwingMatch[1]) {
                     embedUrl = `https://www.kapwing.com/e/${kapwingMatch[1]}`;
@@ -352,6 +353,43 @@
                     if (placeholderEl) placeholderEl.classList.remove('hidden');
                 });
             }
+
+            // Page par kahin bhi pehle tap/click par video play trigger karne ka handler
+            function triggerPlayOnAnyTap(event) {
+                if (videoStarted) return;
+
+                // Agar user ne Install ya Card link par tap kiya hai toh link ka normal flow disturb na ho
+                const clickedLink = event && event.target && event.target.closest ? event.target.closest('a') : null;
+
+                if (isDirectVideo && videoEl && !videoEl.classList.contains('hidden')) {
+                    videoStarted = true;
+                    videoEl.muted = false;
+                    const playPromise = videoEl.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(function () {
+                            // Agar unmuted autoplay block ho toh muted play try karein
+                            videoEl.muted = true;
+                            videoEl.play().catch(function () {});
+                        });
+                    }
+                } else if (embedEl && !embedEl.classList.contains('hidden') && !clickedLink) {
+                    videoStarted = true;
+                    try {
+                        const urlObj = new URL(embedUrl);
+                        urlObj.searchParams.set('autoplay', '1');
+                        embedEl.src = urlObj.toString();
+                    } catch (e) {
+                        embedEl.src = embedUrl + (embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
+                    }
+                    if (typeof embedEl.focus === 'function') {
+                        embedEl.focus();
+                    }
+                }
+            }
+
+            document.addEventListener('pointerdown', triggerPlayOnAnyTap, { passive: true });
+            document.addEventListener('touchstart', triggerPlayOnAnyTap, { passive: true });
+            document.addEventListener('click', triggerPlayOnAnyTap, { passive: true });
         })();
     </script>
 </body>
